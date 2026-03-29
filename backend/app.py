@@ -476,9 +476,32 @@ def main():
     # Initialize SQL chain
     if st.session_state.sql_chain is None:
         api_key = os.environ.get("GROQ_API_KEY")
-        if not api_key:
-            st.error("⚠️ GROQ_API_KEY environment variable is not set. Please set it and restart the application.")
-            st.info("You can set it in the terminal: `export GROQ_API_KEY=your_api_key`")
+        if not api_key or api_key.strip() == "":
+            st.markdown("""
+            <div style="background: linear-gradient(135deg, #1a1a2e 0%, #252540 100%); 
+                        border: 1px solid #7c3aed; border-radius: 1rem; padding: 2rem; 
+                        margin: 2rem auto; max-width: 600px; text-align: center;">
+                <h2 style="color: #a78bfa; margin-bottom: 1rem;">🔑 API Key Required</h2>
+                <p style="color: #e2e8f0; margin-bottom: 1.5rem;">
+                    To use this application, you need to configure your Groq API key.
+                </p>
+                <div style="background: #1e1e2e; border-radius: 0.5rem; padding: 1rem; text-align: left;">
+                    <p style="color: #a0aec0; font-size: 0.9rem; margin-bottom: 0.5rem;">
+                        <strong>Step 1:</strong> Get your API key from 
+                        <a href="https://console.groq.com/keys" target="_blank" style="color: #4da6ff;">console.groq.com/keys</a>
+                    </p>
+                    <p style="color: #a0aec0; font-size: 0.9rem; margin-bottom: 0.5rem;">
+                        <strong>Step 2:</strong> Add it to <code style="background: #313244; padding: 0.2rem 0.5rem; border-radius: 0.25rem;">/app/backend/.env</code>
+                    </p>
+                    <code style="display: block; background: #313244; padding: 0.75rem; border-radius: 0.25rem; color: #6ee7b7; margin-top: 0.5rem;">
+                        GROQ_API_KEY=gsk_your_api_key_here
+                    </code>
+                    <p style="color: #a0aec0; font-size: 0.9rem; margin-top: 1rem;">
+                        <strong>Step 3:</strong> Restart the application
+                    </p>
+                </div>
+            </div>
+            """, unsafe_allow_html=True)
             st.stop()
         
         try:
